@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const rawBaseURL = import.meta.env.VITE_API_URL || 'https://house-rent-mc2q.onrender.com';
+const rawBaseURL = import.meta.env.VITE_API_URL || 'https://houserent-mlme.onrender.com';
 const baseURL = rawBaseURL.endsWith('/api') ? rawBaseURL : `${rawBaseURL}/api`;
 
 const axiosInstance = axios.create({
