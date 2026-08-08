@@ -5,6 +5,8 @@ import Property from '../models/Property.js';
 import Booking from '../models/Booking.js';
 import connectDB from '../config/db.js';
 
+import Bill from '../models/Bill.js';
+
 dotenv.config();
 
 export const seedDatabase = async (force = false) => {
@@ -21,6 +23,7 @@ export const seedDatabase = async (force = false) => {
     await User.deleteMany();
     await Property.deleteMany();
     await Booking.deleteMany();
+    await Bill.deleteMany();
 
     // Create Users
     const admin = await User.create({
@@ -120,7 +123,7 @@ export const seedDatabase = async (force = false) => {
     });
 
     // Create Initial Booking
-    await Booking.create({
+    const booking = await Booking.create({
       property: property1._id,
       tenant: tenant._id,
       owner: owner._id,
@@ -129,6 +132,44 @@ export const seedDatabase = async (force = false) => {
       totalAmount: 3200,
       status: 'confirmed',
       message: 'Looking forward to moving in soon! Please confirm key pickup time.',
+    });
+
+    // Create Initial Sample Bills
+    await Bill.create({
+      invoiceNumber: 'INV-2026-0001',
+      tenant: tenant._id,
+      owner: owner._id,
+      property: property1._id,
+      booking: booking._id,
+      billingMonth: 'August 2026',
+      rentAmount: 3200,
+      utilityCharges: 150,
+      maintenanceFee: 100,
+      taxAmount: 50,
+      totalAmount: 3500,
+      dueDate: new Date('2026-08-15'),
+      paymentStatus: 'unpaid',
+      notes: 'Monthly house rent and maintenance charges for Manhattan Downtown apartment.',
+    });
+
+    await Bill.create({
+      invoiceNumber: 'INV-2026-0002',
+      tenant: tenant._id,
+      owner: owner._id,
+      property: property1._id,
+      booking: booking._id,
+      billingMonth: 'July 2026',
+      rentAmount: 3200,
+      utilityCharges: 130,
+      maintenanceFee: 100,
+      taxAmount: 50,
+      totalAmount: 3480,
+      dueDate: new Date('2026-07-15'),
+      paidDate: new Date('2026-07-12'),
+      paymentStatus: 'paid',
+      paymentMethod: 'Credit Card',
+      transactionId: 'TXN-98472019',
+      notes: 'Monthly rent paid in full. Receipt auto-generated.',
     });
 
     console.log('Database seeded successfully with default users & properties!');

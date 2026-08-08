@@ -148,33 +148,54 @@ const PropertyDetail = () => {
         </div>
 
         {/* Image Gallery */}
-        <div className="row g-3 mb-4">
-          <div className="col-lg-8">
-            <div className="rounded-4 overflow-hidden shadow-sm" style={{ height: '420px', background: '#000' }}>
-              <img
-                src={selectedImage || property.images[0]}
-                alt={property.title}
-                className="w-100 h-100"
-                style={{ objectFit: 'cover' }}
-              />
-            </div>
-          </div>
-          <div className="col-lg-4 d-flex flex-column gap-2">
-            <div className="row g-2">
-              {property.images && property.images.map((img, idx) => (
-                <div key={idx} className="col-6">
-                  <div
-                    className={`rounded-3 overflow-hidden border ${selectedImage === img ? 'border-primary border-3' : 'border-light'}`}
-                    style={{ height: '100px', cursor: 'pointer' }}
-                    onClick={() => setSelectedImage(img)}
-                  >
-                    <img src={img} alt="" className="w-100 h-100" style={{ objectFit: 'cover' }} />
-                  </div>
+        {(() => {
+          const fallbackImage = 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80';
+          const propertyImages = (property.images && property.images.length > 0) ? property.images : [fallbackImage];
+          const activeImage = selectedImage || propertyImages[0] || fallbackImage;
+
+          return (
+            <div className="row g-3 mb-4">
+              <div className="col-lg-8">
+                <div className="rounded-4 overflow-hidden shadow-sm" style={{ height: '420px', background: '#000' }}>
+                  <img
+                    src={activeImage}
+                    alt={property.title}
+                    className="w-100 h-100"
+                    style={{ objectFit: 'cover' }}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = fallbackImage;
+                    }}
+                  />
                 </div>
-              ))}
+              </div>
+              <div className="col-lg-4 d-flex flex-column gap-2">
+                <div className="row g-2">
+                  {propertyImages.map((img, idx) => (
+                    <div key={idx} className="col-6">
+                      <div
+                        className={`rounded-3 overflow-hidden border ${activeImage === img ? 'border-primary border-3' : 'border-light'}`}
+                        style={{ height: '100px', cursor: 'pointer' }}
+                        onClick={() => setSelectedImage(img)}
+                      >
+                        <img
+                          src={img}
+                          alt={`Gallery preview ${idx + 1}`}
+                          className="w-100 h-100"
+                          style={{ objectFit: 'cover' }}
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = fallbackImage;
+                          }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
+          );
+        })()}
 
         {/* Details & Booking Layout */}
         <div className="row g-4">

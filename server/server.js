@@ -8,6 +8,7 @@ import authRoutes from './routes/authRoutes.js';
 import propertyRoutes from './routes/propertyRoutes.js';
 import bookingRoutes from './routes/bookingRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import billRoutes from './routes/billRoutes.js';
 import { seedDatabase } from './utils/seedData.js';
 
 dotenv.config();
@@ -27,6 +28,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/properties', propertyRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/billing', billRoutes);
 
 // Error Middlewares
 app.use(notFound);
@@ -35,9 +37,16 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 // Connect DB and launch server
-connectDB().then(async () => {
-  await seedDatabase();
-  app.listen(PORT, () => {
-    console.log(`House Rent Management System API running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+if (process.env.NODE_ENV !== 'test') {
+  connectDB().then(async (isConnected) => {
+    if (isConnected) {
+      await seedDatabase();
+    }
+    app.listen(PORT, () => {
+      console.log(`House Rent Management System API running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
+    });
   });
-});
+}
+
+export default app;
+

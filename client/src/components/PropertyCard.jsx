@@ -6,12 +6,20 @@ const PropertyCard = ({ property }) => {
   const { _id, title, location, price, type, bedrooms, bathrooms, areaSqFt, images, owner } = property;
 
   const defaultImage = 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80';
-  const displayImage = images && images.length > 0 ? images[0] : defaultImage;
+  const displayImage = (images && images.length > 0 && images[0]) ? images[0] : defaultImage;
 
   return (
     <div className="property-card">
       <div className="property-img-container">
-        <img src={displayImage} alt={title} className="property-img" />
+        <img
+          src={displayImage}
+          alt={title}
+          className="property-img"
+          onError={(e) => {
+            e.target.onerror = null;
+            e.target.src = defaultImage;
+          }}
+        />
         <span className="type-badge">{type}</span>
         <span className="price-tag">${price.toLocaleString()} <small className="fw-normal fs-7">/mo</small></span>
       </div>

@@ -70,6 +70,10 @@ const TenantDashboard = () => {
                         alt={booking.property?.title}
                         className="rounded-3 w-100"
                         style={{ height: '140px', objectFit: 'cover' }}
+                        onError={(e) => {
+                          e.target.onerror = null;
+                          e.target.src = 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80';
+                        }}
                       />
                     </div>
                     <div className="col-md-6">

@@ -15,6 +15,7 @@ import Register from './pages/Register';
 import TenantDashboard from './pages/TenantDashboard';
 import OwnerDashboard from './pages/OwnerDashboard';
 import AdminDashboard from './pages/AdminDashboard';
+import BillingPage from './pages/BillingPage';
 
 function App() {
   return (
@@ -30,6 +31,12 @@ function App() {
               <Route path="/properties/:id" element={<PropertyDetail />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+
+              {/* Protected Common User Routes */}
+              <Route element={<ProtectedRoute roles={['tenant', 'owner', 'admin']} />}>
+                <Route path="/billing" element={<BillingPage />} />
+                <Route path="/billing/:id" element={<BillingPage />} />
+              </Route>
 
               {/* Protected Tenant Routes */}
               <Route element={<ProtectedRoute roles={['tenant']} />}>

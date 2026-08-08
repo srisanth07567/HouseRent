@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import { Home, Search, PlusCircle, User, LogOut, ShieldCheck, KeyRound } from 'lucide-react';
+import { Home, Search, PlusCircle, User, LogOut, ShieldCheck, KeyRound, CreditCard } from 'lucide-react';
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
@@ -43,6 +43,13 @@ const Navbar = () => {
                 <Search size={16} /> Explore Properties
               </Link>
             </li>
+            {user && (
+              <li className="nav-item">
+                <Link className="nav-link fw-semibold px-3 text-dark d-flex align-items-center gap-1" to="/billing">
+                  <CreditCard size={16} className="text-primary" /> View Bills & Billing
+                </Link>
+              </li>
+            )}
             {user && (user.role === 'owner' || user.role === 'admin') && (
               <li className="nav-item">
                 <Link className="nav-link fw-semibold px-3 text-primary d-flex align-items-center gap-1" to="/add-property">
@@ -78,9 +85,15 @@ const Navbar = () => {
                     <small className="text-muted">{user.email}</small>
                   </li>
 
+                  <li>
+                    <Link className="dropdown-menu-item dropdown-item rounded-2 py-2 d-flex align-items-center gap-2 mt-1" to="/billing">
+                      <CreditCard size={16} className="text-primary" /> View Bills & Billing
+                    </Link>
+                  </li>
+
                   {user.role === 'tenant' && (
                     <li>
-                      <Link className="dropdown-menu-item dropdown-item rounded-2 py-2 d-flex align-items-center gap-2 mt-1" to="/tenant-dashboard">
+                      <Link className="dropdown-menu-item dropdown-item rounded-2 py-2 d-flex align-items-center gap-2" to="/tenant-dashboard">
                         <KeyRound size={16} className="text-primary" /> My Rental Requests
                       </Link>
                     </li>

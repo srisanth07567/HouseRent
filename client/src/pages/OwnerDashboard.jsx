@@ -105,6 +105,10 @@ const OwnerDashboard = () => {
                       src={prop.images?.[0] || 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80'}
                       alt={prop.title}
                       style={{ height: '200px', objectFit: 'cover' }}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80';
+                      }}
                     />
                     <div className="card-body p-4 d-flex flex-column">
                       <div className="d-flex justify-content-between align-items-center mb-2">

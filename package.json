@@ -4,6 +4,8 @@
   "private": true,
   "description": "House Rent Management System",
   "scripts": {
+    "build": "npm --prefix client run build",
+    "install-client": "npm --prefix client install",
     "start": "npm --prefix client start",
     "start:client": "npm --prefix client start",
     "start:server": "npm --prefix server start",

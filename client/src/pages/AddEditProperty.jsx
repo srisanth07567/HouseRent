@@ -46,7 +46,7 @@ const AddEditProperty = () => {
             bathrooms: data.bathrooms,
             areaSqFt: data.areaSqFt,
             amenities: data.amenities?.join(', ') || '',
-            imageUrl: data.images && data.images.length > 0 ? data.images[0] : '',
+            imageUrl: data.images && data.images.length > 0 ? data.images.join(', ') : '',
           });
         } catch (err) {
           setError('Failed to load property details.');
@@ -67,6 +67,11 @@ const AddEditProperty = () => {
     setError('');
     setSuccess('');
 
+    const defaultFallback = 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80';
+    const parsedImages = formData.imageUrl
+      ? formData.imageUrl.split(',').map((url) => url.trim()).filter(Boolean)
+      : [defaultFallback];
+
     const payload = {
       title: formData.title,
       description: formData.description,
@@ -81,7 +86,7 @@ const AddEditProperty = () => {
       bathrooms: Number(formData.bathrooms),
       areaSqFt: Number(formData.areaSqFt),
       amenities: formData.amenities.split(',').map((item) => item.trim()).filter(Boolean),
-      images: [formData.imageUrl],
+      images: parsedImages.length > 0 ? parsedImages : [defaultFallback],
     };
 
     try {
@@ -274,16 +279,40 @@ const AddEditProperty = () => {
             </div>
 
             <div className="mb-3">
-              <label className="form-label fw-semibold text-dark">Image URL</label>
+              <label className="form-label fw-semibold text-dark">Image URLs (comma separated for gallery)</label>
               <input
-                type="url"
+                type="text"
                 className="form-control"
-                placeholder="https://images.unsplash.com/..."
+                placeholder="https://images.unsplash.com/photo-1..., https://images.unsplash.com/photo-2..."
                 name="imageUrl"
                 value={formData.imageUrl}
                 onChange={handleChange}
                 required
               />
+              <small className="text-muted fs-7">Provide high-resolution image links. Separate multiple URLs with commas.</small>
+              
+              {formData.imageUrl && (
+                <div className="mt-2 d-flex gap-2 flex-wrap">
+                  {formData.imageUrl.split(',').map((url, idx) => {
+                    const cleanUrl = url.trim();
+                    if (!cleanUrl) return null;
+                    return (
+                      <div key={idx} className="rounded-2 overflow-hidden border" style={{ width: '80px', height: '60px' }}>
+                        <img
+                          src={cleanUrl}
+                          alt="Preview"
+                          className="w-100 h-100"
+                          style={{ objectFit: 'cover' }}
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src = 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80';
+                          }}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="mb-4">
